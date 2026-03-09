@@ -12,6 +12,14 @@
   <header>
     <h1>Garrett Comer</h1>
     <p>Race results (card view)</p>
+    <nav>
+      <ul>
+        <li><a href="../Example1/index.html">Table</a></li>
+        <li><a href="../Example2/cards.html" class="active">Card</a></li>
+        <li><a href="../Example3/timeline.html">Timeline</a></li>
+      </ul>
+    </nav>
+    <button id="dark-mode-toggle">Dark Mode</button>
   </header>
 
   <main>
@@ -212,7 +220,7 @@
   <h2>Early Bird Open (Open Men's 5K)</h2>
   <p>Aug 31 2023</p>
 
-  <img src="images/2023Early BirdOpen.jpg" alt="Photo for Early Bird Open (Open Men's 5K)" width=200>
+  <img src="images/2023EarlyBirdOpen.jpg" alt="Photo for Early Bird Open (Open Men's 5K)" width=200>
 
   <dl>
     <dt>Time</dt><dd>19:45.4</dd>
@@ -228,7 +236,7 @@
   <h2>Bret Clements Bath Invitational (J.V.)</h2>
   <p>Sep 9 2023</p>
 
-  <img src="images/2023 Bret Clements Bath Invitational.jpg" alt="Photo for Bret Clements Bath Invitational (J.V.)" width=200>
+  <img src="images/N/A" alt="Photo for Bret Clements Bath Invitational (J.V.)" width=200>
 
   <dl>
     <dt>Time</dt><dd>19:16.3</dd>
@@ -356,5 +364,30 @@
   <footer>
     <p>Last generated: Jan 14 2026, 06:57 PM</p>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.getElementById("dark-mode-toggle");
+    
+      // Load saved preference
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+        toggle.textContent = "Light Mode";
+      }
+    
+      toggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+    
+        if (document.body.classList.contains("dark-mode")) {
+          localStorage.setItem("theme", "dark");
+          toggle.textContent = "Light Mode";
+        } else {
+          localStorage.setItem("theme", "light");
+          toggle.textContent = "Dark Mode";
+        }
+      });
+    });
+    </script>
+
 </body>
 </html>

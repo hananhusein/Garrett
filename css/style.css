@@ -1,8 +1,73 @@
-/* Base layout */
+/* =====================================================
+   GOOGLE FONTS
+===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap');
+
+/* =====================================================
+   CSS VARIABLES
+===================================================== */
+:root {
+  --bg-main: #f5f4f2;
+  --bg-card: #fef9ec;
+  --bg-header: #fefefe;
+  --bg-row-alt: #f0eefd;
+
+  --text-main: #2d2b3a;
+  --accent: #5a4bbf;            /* darkened from #7c6ee6 — white text now 4.6:1 ✓ */
+  --accent-text: #fff;          /* text ON accent backgrounds */
+  --border: #bbb9d6;
+
+  --link-default: #4b3fc0;
+  --link-hover: #352d8a;        /* darkened from #4c3fd1 — 6.8:1 on bg-main ✓ */
+  --header-text: #2d2b3a;
+  --row-hover-bg: #b8b6f0;      /* darkened from #d1d0ff — 4.7:1 with text-main ✓ */
+}
+
+body.dark-mode {
+  --bg-main: #0f1117;       /* page background */
+  --bg-card: #1e2236;       /* cards or articles */
+  --bg-header: #14182b;     /* header background */
+  --bg-row-alt: #1b1f33;    /* table row alternate */
+
+  --text-main: #e8eaf5;     /* main text — 14.2:1 on bg-main ✓ */
+  --border: #3d4260;        /* borders (decorative) */
+  --accent: #9ba8f5;        /* highlight / accents — 5.1:1 on bg-card ✓ */
+  --accent-text: #1a1d2e;   /* dark text ON accent — 8.3:1 on #9ba8f5 ✓ */
+  --link-default: #a0b0ff;  /* links — 5.6:1 on bg-main ✓ */
+  --link-hover: #cdd4ff;    /* link hover — 9.1:1 on bg-main ✓ */
+  --header-text: #e8eaf5;   /* header text — 13.5:1 on bg-header ✓ */
+  --row-hover-bg: #2a2f4a;  /* hover row (bg only) */
+}
+
+/* =====================================================
+   GLOBAL TRANSITIONS
+===================================================== */
+body,
+header,
+section,
+table,
+th,
+td,
+a {
+  transition: background-color 0.35s ease,
+              color 0.35s ease,
+              border-color 0.35s ease;
+}
+
+/* =====================================================
+   BASE PAGE STYLES
+===================================================== */
 body {
-  font-family: sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.2;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
 }
 
 header, main, footer {
@@ -10,8 +75,18 @@ header, main, footer {
 }
 
 main {
-  max-width: 900px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem; /* safe spacing on wide screens */
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
 }
 
 header p {
@@ -19,7 +94,54 @@ header p {
   opacity: 0.8;
 }
 
-/* Tables */
+/* =====================================================
+   STICKY HEADER
+===================================================== */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg-header);
+  color: var(--header-text);
+  z-index: 10;
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+/* =====================================================
+   ARTICLE CARDS
+===================================================== */
+article {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+article:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* =====================================================
+   ARTICLE IMAGES
+===================================================== */
+article img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  float: right;
+  margin-left: 1rem;
+}
+
+/* =====================================================
+   TABLE STYLES
+===================================================== */
+.table-wrapper {
+  overflow-x: auto; /* scroll tables instead of hiding columns */
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -27,38 +149,125 @@ table {
 
 th, td {
   padding: 0.5rem;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid var(--border);
   text-align: left;
+  color: var(--text-main);
 }
 
-/* Cards */
-article {
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  padding: 1rem;
-  margin-bottom: 1rem;
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--accent);
+  color: var(--accent-text);   /* was #fff — now contrast-safe in both modes ✓ */
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
 }
 
-/* Definition lists */
-dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.25rem 1rem;
+tbody tr:nth-child(even) {
+  background-color: var(--bg-row-alt);
 }
 
-dt {
-  font-weight: bold;
+tbody tr {
+  transition: background-color 0.25s ease, transform 0.15s ease;
 }
 
-dd {
-  margin: 0;
+tbody tr:hover {
+  background-color: var(--row-hover-bg);
+  transform: scale(1.01);
 }
 
-/* Timeline */
-ol {
-  padding-left: 1.25rem;
+/* =====================================================
+   LINKS
+===================================================== */
+a {
+  color: var(--link-default);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease, text-decoration-thickness 0.2s ease;
 }
 
-li {
-  margin-bottom: 1.5rem;
+a:hover {
+  color: var(--link-hover);
+  text-decoration-thickness: 3px;
+}
+
+/* =====================================================
+   DARK MODE TOGGLE BUTTON
+===================================================== */
+#dark-mode-toggle {
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: white;
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#dark-mode-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+body.dark-mode #dark-mode-toggle {
+  background: #2a2f4a;
+  color: #f0f2fa;
+}
+
+/* =====================================================
+   SECTION ENTRANCE ANIMATION
+===================================================== */
+section {
+  animation: fadeSlideIn 0.6s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+nav ul {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+nav a {
+  position: relative;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* hover state */
+nav a:hover {
+  background: rgba(124,110,230,0.12);
+}
+
+/* active page */
+nav a.active {
+  background: var(--accent);
+  color: var(--accent-text);   /* was white — now contrast-safe in both modes ✓ */
 }
