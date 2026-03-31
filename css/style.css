@@ -5,7 +5,10 @@
 
 /* =====================================================
    CSS VARIABLES
-===================================================== */
+===================================================== 
+AI suggested using CSS variables for colors, and helped choosing colors that remained accessible and in line with light mode. I chose to use them 
+so the design is more consistent and easier to update, especially 
+for implementing dark mode across the site. */
 :root {
   --bg-main: #f5f4f2;
   --bg-card: #fef9ec;
@@ -13,15 +16,19 @@
   --bg-row-alt: #f0eefd;
 
   --text-main: #2d2b3a;
-  --accent: #5a4bbf;            /* darkened from #7c6ee6 — white text now 4.6:1 ✓ */
+  --accent: #5a4bbf;            
   --accent-text: #fff;          /* text ON accent backgrounds */
   --border: #bbb9d6;
 
   --link-default: #4b3fc0;
-  --link-hover: #352d8a;        /* darkened from #4c3fd1 — 6.8:1 on bg-main ✓ */
+  --link-hover: #352d8a;        
   --header-text: #2d2b3a;
-  --row-hover-bg: #b8b6f0;      /* darkened from #d1d0ff — 4.7:1 with text-main ✓ */
+  --row-hover-bg: #b8b6f0;     
 }
+
+/* Dark mode is controlled using a .dark-mode class instead of only 
+   prefers-color-scheme so users can manually toggle themes with a button.
+   This requires JavaScript outside of this CSS file. */
 
 body.dark-mode {
   --bg-main: #0f1117;       /* page background */
@@ -29,19 +36,21 @@ body.dark-mode {
   --bg-header: #14182b;     /* header background */
   --bg-row-alt: #1b1f33;    /* table row alternate */
 
-  --text-main: #e8eaf5;     /* main text — 14.2:1 on bg-main ✓ */
+  --text-main: #e8eaf5;     /* main text on bg-main ✓ */
   --border: #3d4260;        /* borders (decorative) */
-  --accent: #9ba8f5;        /* highlight / accents — 5.1:1 on bg-card ✓ */
-  --accent-text: #1a1d2e;   /* dark text ON accent — 8.3:1 on #9ba8f5 ✓ */
-  --link-default: #a0b0ff;  /* links — 5.6:1 on bg-main ✓ */
-  --link-hover: #cdd4ff;    /* link hover — 9.1:1 on bg-main ✓ */
-  --header-text: #e8eaf5;   /* header text — 13.5:1 on bg-header ✓ */
+  --accent: #9ba8f5;        /* highlight / accents ✓ */
+  --accent-text: #1a1d2e;   /* dark text ON accent  ✓ */
+  --link-default: #a0b0ff;  /* links ✓ */
+  --link-hover: #cdd4ff;    /* link hover✓ */
+  --header-text: #e8eaf5;   /* header text  ✓ */
   --row-hover-bg: #2a2f4a;  /* hover row (bg only) */
 }
 
 /* =====================================================
    GLOBAL TRANSITIONS
-===================================================== */
+===================================================== 
+Used AI to add smooth transitions between mode changes
+*/
 body,
 header,
 section,
@@ -57,6 +66,8 @@ a {
 /* =====================================================
    BASE PAGE STYLES
 ===================================================== */
+/* AI suggested using clamp(min, preferred, max) for responsive font sizing across screen sizes, makes text responsive without needing media queries. It scales with screen size but stays within readable limits. */
+
 body {
   font-family: "Inter", system-ui, sans-serif;
   background: var(--bg-main);
@@ -75,11 +86,10 @@ header, main, footer {
 }
 
 main {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  padding: 0 1rem; /* safe spacing on wide screens */
+  display: block;   /* CPD5 use block instead of grid for vertical stacking */
+  padding: 0 1rem;
 }
+
 
 h1 {
   font-size: clamp(1.8rem, 4vw, 2.5rem);
@@ -110,6 +120,8 @@ header {
 /* =====================================================
    ARTICLE CARDS
 ===================================================== */
+/* AI suggested hover effects and box-shadow transitions for interactive feel */
+
 article {
   background: var(--bg-card);
   border-left: 4px solid var(--accent);
@@ -155,10 +167,10 @@ th, td {
 }
 
 thead th {
-  position: sticky;
+  position: sticky; /* keeps table headers visible when scrolling */
   top: 0;
   background: var(--accent);
-  color: var(--accent-text);   /* was #fff — now contrast-safe in both modes ✓ */
+  color: var(--accent-text);   
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -180,6 +192,9 @@ tbody tr:hover {
 /* =====================================================
    LINKS
 ===================================================== */
+/* Used AI for help with link hover for better visual feedback */
+
+
 a {
   color: var(--link-default);
   text-decoration: underline;
@@ -195,6 +210,9 @@ a:hover {
 /* =====================================================
    DARK MODE TOGGLE BUTTON
 ===================================================== */
+/* AI influenced design of toggle button styling and hover animation */
+
+
 #dark-mode-toggle {
   padding: 0.4rem 0.8rem;
   border-radius: 8px;
@@ -219,6 +237,7 @@ body.dark-mode #dark-mode-toggle {
 /* =====================================================
    SECTION ENTRANCE ANIMATION
 ===================================================== */
+/* AI suggested simple fade+slide animation for smooth entrance of sections */
 section {
   animation: fadeSlideIn 0.6s ease;
 }
@@ -269,5 +288,16 @@ nav a:hover {
 /* active page */
 nav a.active {
   background: var(--accent);
-  color: var(--accent-text);   /* was white — now contrast-safe in both modes ✓ */
+  color: var(--accent-text);  
+}
+
+/* On larger screens, switch ONLY the cards page to a grid layout.
+  This keeps the table page vertical while enhancing the cards layout. */
+
+@media (min-width: 768px) {   
+  .cards-page main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
 }
